@@ -16,6 +16,7 @@ env/
 data/
 data_stream/
 data_out/
+data_stream/input_stocks/
 
 # =============================================================================
 # Scala / JVM (sbt, Maven, IntelliJ/Metals)
