@@ -10,7 +10,7 @@ A lab module exposes:
   optional:
     def run(spark, variant) -> None                             custom action (writes, collect, multi-action)
     def result(spark, variant) -> DataFrame                     what to checksum (default: build)
-    def setup(spark) -> None                                    one-off data preparation (idempotent)
+    def setup(spark) -> None                                    one-off data_stream preparation (idempotent)
     EXPECT = {"variant": {"metric": ("<", 2.0), ...}}          numeric pass criteria (plan §11)
     CHECK_CORRECTNESS = True                                    False when a variant changes the result by design
 

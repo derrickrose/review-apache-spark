@@ -1,4 +1,4 @@
-# reading data with pyspark
+# reading data_stream with pyspark
 ## from csv
 # https://github.com/MangoTheCat/Modelling-Airbnb-Prices/blob/master/listings.csv.gz
 from pyspark.sql import SparkSession
@@ -25,8 +25,8 @@ df = (
     .option("escape", '"')
     .option("quote", '"')
     .option("delimiter", ",")
-    .load("../data/listings.csv.gz")
-    # .load("../data/listings.csv.gz", header="true", inferSchema="true", escape='"')
+    .load("../data_stream/listings.csv.gz")
+    # .load("../data_stream/listings.csv.gz", header="true", inferSchema="true", escape='"')
 )
 
 # print schema of the dataframe
@@ -123,13 +123,13 @@ StructType([StructField('id', StringType(), True), StructField('listing_url', St
 """
 
 ## display() function is feature of databricks
-## and data profiling
+## and data_stream profiling
 
 # explicitly defining the schema
 ## no nead to define all the schema
 ## and no need to infer the schema
 ## only used for text based file format like CSV and JSON, self describing tables no need (delta table or parquet)
-## best practice since change of data might generate errors
+## best practice since change of data_stream might generate errors
 ## it is also worth mentioning that schema inferring does trigger a job and in the opposite the other way does not
 from pyspark.sql.types import (
     StructType,
@@ -242,7 +242,7 @@ schema = StructType(
 )
 
 df1 = spark.read.csv(
-    "../data/listings.csv.gz",
+    "../data_stream/listings.csv.gz",
     header="true",
     multiLine="true",
     escape='"',
@@ -268,13 +268,13 @@ df3 = (
     spark.read.format("csv")
     .option("header", "true")
     .schema(ddl_schema)
-    .load("../data/listings.csv.gz")
+    .load("../data_stream/listings.csv.gz")
 )
 df3.printSchema()
 #
 # writing to parquet file
 df3.write.format("parquet").mode("overwrite").save(
-    "../data/01_write_dir/listings.parquet"
+    "../data_stream/01_write_dir/listings.parquet"
 )
 import time
 
@@ -282,12 +282,12 @@ import time
 import os
 
 #
-# for path in os.listdir("../data/01_write_dir"):
-#     if os.path.isdir(f"../data/01_write_dir/{path}"):
-#         for file in os.listdir(f"../data/01_write_dir/{path}"):
-#             print(f"../data/01_write_dir/{path}/{file}")
+# for path in os.listdir("../data_stream/01_write_dir"):
+#     if os.path.isdir(f"../data_stream/01_write_dir/{path}"):
+#         for file in os.listdir(f"../data_stream/01_write_dir/{path}"):
+#             print(f"../data_stream/01_write_dir/{path}/{file}")
 #     else:
-#         print(f"../data/01_write_dir/{path}")
+#         print(f"../data_stream/01_write_dir/{path}")
 #
 # # writing to a table
 # ## to new table

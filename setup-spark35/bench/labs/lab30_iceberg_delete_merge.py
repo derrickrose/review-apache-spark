@@ -1,6 +1,6 @@
 """Core lab 30 — Iceberg DELETE / MERGE: copy-on-write vs merge-on-read (plan §7, M20).
 
-The default for DELETE/UPDATE/MERGE is copy-on-write (rewrite affected data files). merge-on-read
+The default for DELETE/UPDATE/MERGE is copy-on-write (rewrite affected data_stream files). merge-on-read
 writes delete files instead (cheaper write, more expensive read until compaction).
 Both variants must end with identical table contents.
 """

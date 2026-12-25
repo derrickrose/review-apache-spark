@@ -52,10 +52,10 @@ This guide covers advanced data engineering concepts that build on top of fundam
 df.write \
     .format("parquet") \
     .option("compression", "snappy") \
-    .save("s3://bucket/data")
+    .save("s3://bucket/data_stream")
 
 # Read Parquet with column pruning
-df = spark.read.parquet("s3://bucket/data") \
+df = spark.read.parquet("s3://bucket/data_stream") \
     .select("id", "name", "amount")  # Only reads these columns!
 
 # Parquet structure:
@@ -87,7 +87,7 @@ df = spark.read.parquet("s3://bucket/data") \
 df.write \
     .format("orc") \
     .option("compression", "zlib") \
-    .save("s3://bucket/data")
+    .save("s3://bucket/data_stream")
 
 # ORC features:
 # - Similar to Parquet (columnar)
@@ -109,7 +109,7 @@ df.write \
 # Write Avro
 df.write \
     .format("avro") \
-    .save("s3://bucket/data")
+    .save("s3://bucket/data_stream")
 
 # Avro structure:
 # - Schema stored in file header
@@ -148,7 +148,7 @@ df.write \
 # Write JSON
 df.write \
     .format("json") \
-    .save("s3://bucket/data")
+    .save("s3://bucket/data_stream")
 
 # JSON example:
 {"id": 1, "name": "Alice", "age": 30}
@@ -284,18 +284,18 @@ spark.sql("""
     PARTITIONED BY (days(event_time))
 """)
 
-# Later: Change to hourly (without rewriting data!)
+# Later: Change to hourly (without rewriting data_stream!)
 spark.sql("""
     ALTER TABLE catalog.db.events
     SET PARTITION SPEC (hours(event_time))
 """)
 
-# Old data: Still partitioned by days
-# New data: Partitioned by hours
+# Old data_stream: Still partitioned by days
+# New data_stream: Partitioned by hours
 # Queries work on both!
 
 # This is IMPOSSIBLE with traditional Spark partitioning
-# Would require rewriting all data
+# Would require rewriting all data_stream
 ```
 
 ---
@@ -503,8 +503,8 @@ spark.sql("""
 """)
 
 # Result:
-# Old data: phone = null
-# New data: phone = actual value
+# Old data_stream: phone = null
+# New data_stream: phone = actual value
 # Queries work seamlessly
 ```
 
@@ -521,7 +521,7 @@ spark.sql("""
 
 # Old queries still work if using field ID
 # New queries use new name
-# Physical data unchanged!
+# Physical data_stream unchanged!
 
 # Delta Lake: Not supported (would break compatibility)
 # Workaround: Add new column, drop old
@@ -540,7 +540,7 @@ spark.sql("""
 
 # What happens:
 # - Metadata updated (column no longer visible)
-# - Physical data still in files (not deleted)
+# - Physical data_stream still in files (not deleted)
 # - Future compaction can remove it
 # - Queries can't access it anymore
 
@@ -564,7 +564,7 @@ spark.sql("""
 # ✅ FLOAT → DOUBLE
 # ✅ DATE → TIMESTAMP
 
-# Unsafe conversions (data loss):
+# Unsafe conversions (data_stream loss):
 # ❌ BIGINT → INT (overflow risk)
 # ❌ DOUBLE → FLOAT (precision loss)
 # ❌ STRING → INT (parsing errors)
@@ -622,7 +622,7 @@ schema = StructType([
     StructField("email", StringType(), True)
 ])
 
-df = spark.read.schema(schema).json("data.json")
+df = spark.read.schema(schema).json("data_stream.json")
 
 # 2. Use schema merge when needed
 df.write \
@@ -683,7 +683,7 @@ SELECT * FROM orders WHERE customer_id > 5000
 # file-002: max=10000 > 5000 → Read ✅
 # file-003: max=3000 < 5000 → Skip! ❌
 
-# Only reads files that MIGHT contain matching data
+# Only reads files that MIGHT contain matching data_stream
 ```
 
 ---
@@ -691,7 +691,7 @@ SELECT * FROM orders WHERE customer_id > 5000
 ### Bloom Filters (Advanced)
 
 ```python
-# Probabilistic data structure for set membership
+# Probabilistic data_stream structure for set membership
 # "Is value X in this file?"
 
 # Delta Lake Bloom Filter
@@ -734,7 +734,7 @@ WHERE email = 'user@example.com'
 ```python
 # (Covered in detail in Z-Ordering section)
 
-# Multi-dimensional data layout
+# Multi-dimensional data_stream layout
 df.writeTo("catalog.db.orders") \
     .option("write.distribution-mode", "range") \
     .sortBy("customer_id", "order_date", "product_id") \
@@ -865,13 +865,13 @@ df.write \
 # Characteristics:
 # ✅ Fast compression/decompression
 # ✅ Low CPU usage
-# ✅ Good for hot data (frequently accessed)
+# ✅ Good for hot data_stream (frequently accessed)
 # ⚠️ Moderate compression ratio
 
 # Use when:
 # - Performance > storage cost
 # - Interactive queries
-# - Frequently accessed data
+# - Frequently accessed data_stream
 ```
 
 ---
@@ -892,7 +892,7 @@ df.write \
 # Use when:
 # - Storage cost > query performance
 # - Archive/cold storage
-# - Infrequently accessed data
+# - Infrequently accessed data_stream
 # - Long-term retention
 ```
 
@@ -913,7 +913,7 @@ df.write \
 
 # Use when:
 # - Want balance of speed and compression
-# - Modern data lakes
+# - Modern data_stream lakes
 # - All engines support ZSTD
 ```
 
@@ -942,17 +942,17 @@ df.write \
 ### Compression Best Practices
 
 ```python
-# 1. Hot data (frequently queried)
+# 1. Hot data_stream (frequently queried)
 hot_data.write \
     .option("compression", "snappy") \  # Fast
     .parquet("hot/")
 
-# 2. Warm data (occasionally queried)
+# 2. Warm data_stream (occasionally queried)
 warm_data.write \
     .option("compression", "zstd") \  # Balanced
     .parquet("warm/")
 
-# 3. Cold data (rarely queried, archive)
+# 3. Cold data_stream (rarely queried, archive)
 cold_data.write \
     .option("compression", "gzip") \  # Maximum compression
     .parquet("cold/")
@@ -964,10 +964,10 @@ df.write \
     .option("orc.bloom.filter.columns", "email") \
     .save("output")
 
-# 5. Test compression on your data
-# - Compression ratio varies by data type
+# 5. Test compression on your data_stream
+# - Compression ratio varies by data_stream type
 # - Text compresses better than random numbers
-# - Sorted data compresses better than random
+# - Sorted data_stream compresses better than random
 ```
 
 ---
@@ -988,9 +988,9 @@ df_deduped = df.dropDuplicates(["user_id"])
 
 # Characteristics:
 # ✅ Simple API
-# ✅ Fast for small-medium data
+# ✅ Fast for small-medium data_stream
 # ❌ Full shuffle required
-# ❌ Memory-intensive for large data
+# ❌ Memory-intensive for large data_stream
 ```
 
 ---
@@ -1250,8 +1250,8 @@ cdc_schema = StructType([
 
 parsed_stream = cdc_stream \
     .selectExpr("CAST(value AS STRING) as json") \
-    .select(from_json("json", cdc_schema).alias("data")) \
-    .select("data.*")
+    .select(from_json("json", cdc_schema).alias("data_stream")) \
+    .select("data_stream.*")
 
 # Apply CDC changes to Iceberg table
 def apply_cdc_batch(batch_df, batch_id):
@@ -1372,7 +1372,7 @@ df = spark.read \
 
 # This will FAIL if:
 # - Column missing
-# - Wrong data type
+# - Wrong data_stream type
 # - Non-nullable column has nulls
 ```
 
@@ -1382,7 +1382,7 @@ df = spark.read \
 
 ```python
 def validate_data(df):
-    """Comprehensive data quality checks"""
+    """Comprehensive data_stream quality checks"""
     
     # 1. Null checks
     null_counts = df.select([
@@ -1422,7 +1422,7 @@ def validate_data(df):
     future_dates = df.filter(f"order_date > current_date()").count()
     assert future_dates == 0, f"Found {future_dates} future dates"
     
-    print("✅ All data quality checks passed!")
+    print("✅ All data_stream quality checks passed!")
     return df
 
 # Use in pipeline
@@ -1435,7 +1435,7 @@ validated_df.write.parquet("output/")
 ### Great Expectations Integration
 
 ```python
-# Great Expectations: Popular data quality framework
+# Great Expectations: Popular data_stream quality framework
 
 import great_expectations as ge
 
@@ -1486,7 +1486,7 @@ spark.sql("""
 """)
 
 # Future writes that violate constraints will FAIL
-# Ensures data quality at write time
+# Ensures data_stream quality at write time
 
 # Drop constraint
 spark.sql("""
@@ -1500,7 +1500,7 @@ spark.sql("""
 ### Data Quality Metrics
 
 ```python
-# Track data quality over time
+# Track data_stream quality over time
 def calculate_dq_metrics(df):
     total_rows = df.count()
     
@@ -1589,7 +1589,7 @@ Questions lineage answers:
 ### OpenLineage (Standard)
 
 ```python
-# OpenLineage: Open standard for data lineage
+# OpenLineage: Open standard for data_stream lineage
 
 from openlineage.spark import SparkOpenLineageListener
 
@@ -1701,7 +1701,7 @@ cleaned.write.parquet("s3://bucket/cleaned_users")
 # Features:
 # - Search metadata
 # - Visualize lineage
-# - Tag sensitive data
+# - Tag sensitive data_stream
 # - Audit trail
 ```
 
@@ -1710,7 +1710,7 @@ cleaned.write.parquet("s3://bucket/cleaned_users")
 #### 2. DataHub (LinkedIn)
 
 ```python
-# DataHub: Modern data catalog with lineage
+# DataHub: Modern data_stream catalog with lineage
 
 # Features:
 # - Real-time lineage
@@ -1842,7 +1842,7 @@ spark.sql("USE glue_catalog.ecommerce")
 ### Unity Catalog (Databricks)
 
 ```python
-# Unity Catalog: Enterprise data catalog with governance
+# Unity Catalog: Enterprise data_stream catalog with governance
 
 # Three-level namespace: catalog.schema.table
 spark.sql("CREATE CATALOG production")
@@ -1855,12 +1855,12 @@ spark.sql("""
 # Fine-grained access control
 spark.sql("""
     GRANT SELECT ON TABLE production.ecommerce.orders 
-    TO `data-scientists@company.com`
+    TO `data_stream-scientists@company.com`
 """)
 
 spark.sql("""
     GRANT ALL PRIVILEGES ON SCHEMA production.ecommerce 
-    TO `data-engineers@company.com`
+    TO `data_stream-engineers@company.com`
 """)
 
 # Audit logs
@@ -1915,19 +1915,19 @@ spark.sql("""
 spark.sql("""
     ALTER TABLE production.ecommerce.orders
     SET TBLPROPERTIES (
-        'owner' = 'data-engineering@company.com',
+        'owner' = 'data_stream-engineering@company.com',
         'created_by' = 'john.doe@company.com',
         'business_owner' = 'sales-team@company.com'
     )
 """)
 
-# 5. Tag sensitive data
+# 5. Tag sensitive data_stream
 spark.sql("""
     ALTER TABLE production.ecommerce.customers
     SET TAGS ('pii' = 'true', 'gdpr' = 'true')
 """)
 
-# 6. Track data quality
+# 6. Track data_stream quality
 spark.sql("""
     ALTER TABLE production.ecommerce.orders
     SET TBLPROPERTIES (
@@ -1987,9 +1987,9 @@ optimal_partitions = int(data_size_gb / target_partition_size_gb)
 spark.conf.set("spark.sql.shuffle.partitions", optimal_partitions)
 
 # Guidelines:
-# Small data (< 10GB): 50-100 partitions
-# Medium data (10-100GB): 200-500 partitions
-# Large data (> 100GB): 1000+ partitions
+# Small data_stream (< 10GB): 50-100 partitions
+# Medium data_stream (10-100GB): 200-500 partitions
+# Large data_stream (> 100GB): 1000+ partitions
 
 # Rule of thumb: 128MB - 1GB per partition
 ```
@@ -2075,9 +2075,9 @@ spark.conf.set("spark.sql.autoBroadcastJoinThreshold", "10MB")
 ### Predicate Pushdown
 
 ```python
-# Predicate pushdown: Filter data at source (before reading)
+# Predicate pushdown: Filter data_stream at source (before reading)
 
-# Without pushdown (reads all data, then filters)
+# Without pushdown (reads all data_stream, then filters)
 df = spark.read.parquet("large_table")  # Reads 100GB
 filtered = df.filter("date = '2024-01-01'")  # Filters in memory
 
@@ -2098,7 +2098,7 @@ df = spark.read \
 # Row group 2: date min='2024-01-06', max='2024-01-10'
 # ...
 # Filter: date = '2024-01-01'
-# Only reads row group 1! (90% data skipped)
+# Only reads row group 1! (90% data_stream skipped)
 ```
 
 ---
@@ -2208,7 +2208,7 @@ df.checkpoint()  # Breaks lineage, prevents stack overflow
 df = spark.read.parquet("table")
 df.filter("id > 100").write.parquet("output")  # No cache needed
 
-# 2. Very large data that won't fit in memory
+# 2. Very large data_stream that won't fit in memory
 # 3. Data already optimized (Iceberg, Delta with statistics)
 ```
 
@@ -2327,9 +2327,9 @@ spark.sql("""
 spark.sql("""
     REVOKE SELECT (ssn, credit_card) 
     ON TABLE catalog.db.customers 
-    FROM `data-analysts@company.com`
+    FROM `data_stream-analysts@company.com`
 """)
-# These columns appear as NULL to data analysts
+# These columns appear as NULL to data_stream analysts
 ```
 
 ---
@@ -2372,7 +2372,7 @@ df_decrypted = df_encrypted.withColumn(
 ### Audit Logging
 
 ```python
-# Track all data access
+# Track all data_stream access
 
 # Unity Catalog audit logs
 spark.sql("""
@@ -2476,8 +2476,8 @@ schema = StructType([
 
 parsed = kafka_stream \
     .selectExpr("CAST(value AS STRING) as json") \
-    .select(from_json("json", schema).alias("data")) \
-    .select("data.*")
+    .select(from_json("json", schema).alias("data_stream")) \
+    .select("data_stream.*")
 
 # Transform
 transformed = parsed \
@@ -2529,7 +2529,7 @@ windowed = parsed \
     ) \
     .agg(count("*").alias("events_in_session"))
 
-# Write aggregated data
+# Write aggregated data_stream
 windowed.writeStream \
     .format("iceberg") \
     .outputMode("append") \  # or "update" or "complete"
@@ -2547,7 +2547,7 @@ windowed.writeStream \
 .outputMode("append")
 # - Only new rows added
 # - Use for: Streaming inserts, event logs
-# - Cannot use with aggregations on non-windowed data
+# - Cannot use with aggregations on non-windowed data_stream
 
 # 2. Update
 .outputMode("update")
@@ -2559,7 +2559,7 @@ windowed.writeStream \
 .outputMode("complete")
 # - Entire result rewritten
 # - Use for: Small aggregations, debugging
-# - Not scalable for large data
+# - Not scalable for large data_stream
 ```
 
 ---
@@ -2584,7 +2584,7 @@ query = df.writeStream \
 # ✅ Stateful operations work across restarts
 
 # Important: Never delete checkpoint while query is running!
-# Starting new query with fresh checkpoint = reprocessing all data
+# Starting new query with fresh checkpoint = reprocessing all data_stream
 ```
 
 ---
@@ -2646,7 +2646,7 @@ parsed.groupByKey(lambda x: x.user_id) \
 ### Quick Reference
 
 ```python
-# Z-ordering: Multi-dimensional data layout
+# Z-ordering: Multi-dimensional data_stream layout
 # Optimizes for queries filtering on multiple columns
 
 # Iceberg
@@ -2706,7 +2706,7 @@ deltaTable.optimize().executeZOrderBy("customer_id", "order_date", "product_id")
 
 # EMR example (AWS):
 # - Core nodes: On-demand (persistent)
-# - Task nodes: Spot (can lose, no data loss)
+# - Task nodes: Spot (can lose, no data_stream loss)
 
 # Mix:
 # - 20% on-demand (stability)
@@ -2736,15 +2736,15 @@ spark.conf.set("spark.dynamicAllocation.initialExecutors", 10)
 ### 4. Storage Tiering
 
 ```python
-# Hot data (recent, frequently accessed)
+# Hot data_stream (recent, frequently accessed)
 # - S3 Standard / Azure Hot / GCS Standard
 # - Fast access, higher cost
 
-# Warm data (older, occasionally accessed)
+# Warm data_stream (older, occasionally accessed)
 # - S3 Intelligent-Tiering / Azure Cool
 # - Moderate cost
 
-# Cold data (archive, rarely accessed)
+# Cold data_stream (archive, rarely accessed)
 # - S3 Glacier / Azure Archive / GCS Nearline
 # - Low cost, retrieval latency
 
@@ -2817,7 +2817,7 @@ cost_per_row_processed = total_cost / rows_processed
 
 # Track over time:
 # - Optimization working? Cost per row decreasing?
-# - New data? Cost per row stable despite volume growth?
+# - New data_stream? Cost per row stable despite volume growth?
 ```
 
 ---

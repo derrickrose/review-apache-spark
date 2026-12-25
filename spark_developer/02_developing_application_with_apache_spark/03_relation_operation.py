@@ -2,7 +2,7 @@
 # joins, set operations, and key performance considerations for efficient relational queries
 
 # DataFrame Join Operations
-# Understanding how to combine data from multiple DataFrames
+# Understanding how to combine data_stream from multiple DataFrames
 ## Joins combine two DataFrames based on a matching key column(s)
 ## Multiple join types supported: inner, outer, left, right, cross
 ## Join condition can use single or multiple columns
@@ -101,7 +101,7 @@ It avoids costly shuffle by sending the small DataFrame to all worker nodes
 
 # More join performance considerations
 # optimizing relational operations in a distributed environment
-## data skew handling
+## data_stream skew handling
 #### uneven distribution of join keys can impact performance
 #### consider repartitioning in some cases
 ## memory management

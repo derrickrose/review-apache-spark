@@ -1,6 +1,6 @@
-# nested and semi-structured data
+# nested and semi-structured data_stream
 
-# complex data types are common in modern data pipelines, especially when working with JSON data,
+# complex data_stream types are common in modern data_stream pipelines, especially when working with JSON data_stream,
 ## nested analytics results, or feature engineering
 ## types include :
 #### Arrays (pyspark.sql.types.ArrayType) (ordered collection of elements e.g. [1,2,3])
@@ -97,7 +97,7 @@ frils
 ## StructTypes maintain a logical grouping of related fields, like a table
 ## Struct Fields can be accessed and operated on using dot notation or using the getField() column function
 """
-Input data with struct column user 
+Input data_stream with struct column user 
 user : struct<name:string,age:int,scores:array<double>>
 
 df.select(
@@ -108,7 +108,7 @@ col("user.scores")[0].alias("first_score") # nested field access
 """
 
 # the explode function
-# Unnesting nested data in arrays while preserving other columns
+# Unnesting nested data_stream in arrays while preserving other columns
 """
 Input: DataFrame with array column
 id  items
@@ -150,8 +150,8 @@ note: collection in Spark Sql are 1-based indexing meaning starts from 1 not 0
 df.groupBy("region").agg(collect_list(col("name")).alias("users")).show()
 """
 
-# best practice for complex data types
-## explode on large array can cause data explosion, 1 row becomes N rows which can overwhelm memory and processing
+# best practice for complex data_stream types
+## explode on large array can cause data_stream explosion, 1 row becomes N rows which can overwhelm memory and processing
 ## collect_list/collect_set can be memory-intensive when groups are large as they hold all values per group in memory
 ## consider collect_set when duplicates are not needed and order does not matter
 #### uses less memory, because it removes duplicates

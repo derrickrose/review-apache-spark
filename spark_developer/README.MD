@@ -7,7 +7,7 @@ Create a virtual environment
 ### create virtual environment
 
 ```shell
-python3 -m venv venv
+python3 -m venv_pyspark_3.5 venv_pyspark_3.5
 ```
 
 ### activate virtual environment
@@ -21,7 +21,7 @@ python3 -m venv venv
 #### on linux
 
 ````shell
-source venv/bin/activate
+source venv_pyspark_3.5/bin/activate
 ````
 
 ### installing requirements pandas

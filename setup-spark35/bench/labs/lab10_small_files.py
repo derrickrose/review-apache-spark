@@ -1,6 +1,6 @@
 """Core lab 10 — Small files (plan §7, M17).
 
-setup() writes the same data twice: 20,000 tiny files and ~16 well-sized files (use 100k+ files on
+setup() writes the same data_stream twice: 20,000 tiny files and ~16 well-sized files (use 100k+ files on
 a cluster). The benchmark reads each layout with the same aggregation.
 Chain to observe: files → file splits (input partitions) → tasks → scheduling/listing overhead.
 """

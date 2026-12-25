@@ -30,11 +30,11 @@ cd setup && docker compose up -d --build
 # Jupyter http://localhost:8888 · Spark UI :4040 · History :18080 · S3 http://localhost:8333 (admin/password)
 
 # 1. Data: download, upload to the local S3, normalize
-./data/download_tlc.sh ./raw/tlc yellow 2024 2024
+./data_stream/download_tlc.sh ./raw/tlc yellow 2024 2024
 docker run --rm --network setup_default -v "$PWD/raw:/raw" \
   -e AWS_ACCESS_KEY_ID=admin -e AWS_SECRET_ACCESS_KEY=password -e AWS_DEFAULT_REGION=us-east-1 \
   amazon/aws-cli --endpoint-url http://s3:8333 s3 sync /raw/tlc s3://lake/raw/tlc
-docker compose exec spark spark-submit /workspace/setup/data/prepare_tlc.py \
+docker compose exec spark spark-submit /workspace/setup/data_stream/prepare_tlc.py \
   --src s3a://lake/raw/tlc/yellow --dst s3a://lake/tlc/yellow
 
 # 2. One lab, one variant (3 measured runs after 1 warm-up)

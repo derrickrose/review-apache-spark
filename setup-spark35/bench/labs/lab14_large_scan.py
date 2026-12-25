@@ -1,6 +1,6 @@
 """Core lab 14 — Large table scan: predicate pushdown and layout (plan §7, M16).
 
-Pushdown only saves I/O if row-group min/max statistics can exclude row groups, i.e. if the data is
+Pushdown only saves I/O if row-group min/max statistics can exclude row groups, i.e. if the data_stream is
 clustered on the filter column. setup() writes a copy sorted by fare_amount.
     baseline        : unsorted layout, pushable filter       (pushed, but almost nothing skipped)
     sorted          : sorted layout, same pushable filter    (row groups skipped)

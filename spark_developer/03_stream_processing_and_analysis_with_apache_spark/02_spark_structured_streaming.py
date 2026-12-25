@@ -29,5 +29,5 @@ df = (
 query = df.writeStream.format("console").outputMode("append").start()
 
 #
-query.awaitTermination()  # this makes spark wait for data to be processed
+query.awaitTermination()  # this makes spark wait for data_stream to be processed
 # print(query.isActive)

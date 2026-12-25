@@ -26,8 +26,8 @@ SYN = {k: f"{BASE}/syn/{k}" for k in REAL}
 
 
 def exists(spark, path):
-    """True only if the path holds at least one data file. Object stores (SeaweedFS, S3) can keep an empty
-    "directory" marker after a delete, so a plain fs.exists() would wrongly skip the data preparation.
+    """True only if the path holds at least one data_stream file. Object stores (SeaweedFS, S3) can keep an empty
+    "directory" marker after a delete, so a plain fs.exists() would wrongly skip the data_stream preparation.
     """
     p = spark._jvm.org.apache.hadoop.fs.Path(path)
     fs = p.getFileSystem(spark._jsc.hadoopConfiguration())
@@ -46,7 +46,7 @@ def rm(spark, path):
 
 
 def file_stats(spark, path):
-    """(file_count, total_bytes) of data files under a path — used by write labs (plan M17)."""
+    """(file_count, total_bytes) of data_stream files under a path — used by write labs (plan M17)."""
     p = spark._jvm.org.apache.hadoop.fs.Path(path)
     fs = p.getFileSystem(spark._jsc.hadoopConfiguration())
     it = fs.listFiles(p, True)

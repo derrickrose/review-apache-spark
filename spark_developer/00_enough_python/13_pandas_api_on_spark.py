@@ -1,9 +1,9 @@
 # pandas api on spark
-## pandas is actually industry standard for data analysis but it only works on a single machine
+## pandas is actually industry standard for data_stream analysis but it only works on a single machine
 ## we cannot use it if our dataset is so large which not fit on a single machine
 ## fortunately there is pandas api on spark which allow to use the same pandas code in a setting of distributed computation
 ## spark
-## limitation pandas => all data must fit in memory of single machine
+## limitation pandas => all data_stream must fit in memory of single machine
 ## spark addresses this limitation => scaling across many machines
 ## spark api is different from pandas api
 ## allow us to use pandas-like syntax on spark DataFrame
@@ -67,16 +67,16 @@ print(pypandas_df.head(3).to_string())
 # pandas api on spark Index (list column name, each of the rows)
 ## different from pandas api standard and spark
 ## pandas use index for each or the rows
-## spark is a distributed system so data is distributed into different segments and then distributed across the cluster
+## spark is a distributed system so data_stream is distributed into different segments and then distributed across the cluster
 ## this means it would be difficult to provide same Index, it will result too expensive computational overhead
 ## to solve this, the pandas api in spark offers few options:
 ## but we can configure by setting to compute.default_index_type the values distributed-sequence or distributed
 
-## sequence as default works fine in moderately sized data
+## sequence as default works fine in moderately sized data_stream
 ### implements sequence that increases one by one (0,1,2,3,...)
 ### uses pyspark window function without specifying partition
 ### can end up with whole partition on single node
-### avoid when data is large
+### avoid when data_stream is large
 
 ## distributed sequence : implements sequence that increases one by one
 ### uses group-by and group-map in distributed manner
@@ -105,7 +105,7 @@ pypandas_df = (
 )  ## pyspark.pandas modern, preferred and safer
 
 # converting from spark to pandas
-pandas_df = spark_df.toPandas()  ## mode data to driver memory (only on small data)
+pandas_df = spark_df.toPandas()  ## mode data_stream to driver memory (only on small data_stream)
 
 # practical exercice
 ## let say we want to have the count of "property_type"
@@ -117,8 +117,8 @@ spark_df.groupby("property_type").count().orderBy("count", ascending=False).show
 ## pypandas dataframe (1-100 GB)
 print(pypandas_df["property_type"].value_counts().head().to_string())
 
-# data visualization
-## we can create data visualization with pandas on spark with same familiar pandas api code syntax
+# data_stream visualization
+## we can create data_stream visualization with pandas on spark with same familiar pandas api code syntax
 ## hist, kde, boxplot,
 ## pie, bar, barh, scatter
 ## area, line

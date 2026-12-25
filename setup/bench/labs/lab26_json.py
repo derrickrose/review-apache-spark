@@ -1,7 +1,7 @@
 """Core lab 26 — JSON parsing (plan §7, M15). Landsat STAC items (real or same-shape synthetic).
 
 All variants extract (id, datetime, cloud_cover) for items with eo:cloud_cover < 10.
-    baseline : spark.read.json → schema INFERENCE pass over all the data, then query
+    baseline : spark.read.json → schema INFERENCE pass over all the data_stream, then query
     explicit : from_json with an explicit DDL schema (one pass, only needed fields)
     variant  : parse_json → VARIANT + variant_get (Spark 4)
 """

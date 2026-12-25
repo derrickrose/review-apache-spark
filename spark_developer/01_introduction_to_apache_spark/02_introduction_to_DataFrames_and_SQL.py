@@ -1,7 +1,7 @@
 # what is a DataFrame?
-## Structured data processing in Apache Spark
+## Structured data_stream processing in Apache Spark
 ## DataFrames are distributed collections of records, all with the same pre-defined structure (schema)
-## Build on Spark's core concepts but with structure, optimization and familiar SQL-like operations for data manipulations.
+## Build on Spark's core concepts but with structure, optimization and familiar SQL-like operations for data_stream manipulations.
 ## DataFrames track their schema and provide native support for many of the common SQL functions and relation operators (JOINs etc).
 ## DataFrames are evaluated as DAGs, using "lazy evaluation" (evaluating DataFrames only when required) and providing lineage
 ## and tolerance.
@@ -16,7 +16,7 @@
 ## example a csv file can be read using spar.read.csv()
 
 # DataFrame API optimizations
-## Adaptive Query Execution - Dynamic plan adjustments (cost-based optimization) during runtime based on actual data characteristics
+## Adaptive Query Execution - Dynamic plan adjustments (cost-based optimization) during runtime based on actual data_stream characteristics
 ### and execution patterns.
 ## In-Memory Columnar Storage - In-memory columnar format for all DataFrames enabling efficient analytical query performance and
 ### reduced memory footprint. ==> Thanks to Tungsten
@@ -26,7 +26,7 @@
 
 # What is Tungsten
 ## Tungsten is Spark's columnar in memory execution engine, providing a consistent columnar representation for
-## DataFrames regardless of the data source.
+## DataFrames regardless of the data_stream source.
 ## While DataFrames always use Tungsten's columnar format in memory, statistics are only collected when saving to
 ## optimized file formats
 ## Tungsten provides several performance benefits, including off-heap memory management, cache-aware computation,
@@ -48,12 +48,12 @@
 ###### Applies rule-based and cost-based optimizations to improve query performance
 ## Photon engine
 ###### DataBricks-native vectorized query engine that accelerates query execution
-###### Processes data in batches rather than row-by-row for better performance
+###### Processes data_stream in batches rather than row-by-row for better performance
 ###### Runs by default on Databricks SQL warehouses and serverless compute
 ###### Can be enabled on All-Purpose and Job Clusters in Databricks
 
 # More on columnar storage
-## Organizes data by column rather than row, enabling efficient scanning and analysis
+## Organizes data_stream by column rather than row, enabling efficient scanning and analysis
 ## Particularly efficient for analytics workloads
 ## Implemented in DataFrame internal Storage and physical file encoding formats such as Parquet and ORC
 
@@ -85,9 +85,9 @@ df.write.format("format").save("path")
 """
 
 # DataFrame Schema
-## Structure, type, and data guarantee
-#### Every DataFrame has a defined schema, structure and data types of all columns
-#### Can be inferred from data or explicitly specified (more efficient)
+## Structure, type, and data_stream guarantee
+#### Every DataFrame has a defined schema, structure and data_stream types of all columns
+#### Can be inferred from data_stream or explicitly specified (more efficient)
 #### Self definning formats like Parquet include schema information
 #### Use printSchema() method to print out the DataFrame schema
 """
@@ -109,7 +109,7 @@ df.printSchema()
 """
 
 # DataFrame Data Types
-# primitive data types
+# primitive data_stream types
 """
 pyspark.sql.types.DataTypes                 SQL               Python base equivalents
 ----------------------------------------------------------------------------------------
@@ -133,7 +133,7 @@ MapType                                   MAP                dict
 
 # Transformations and actions
 # DataFrames programming Operations
-## DataFrames are immutable, once created, their data cannot be modified instead
+## DataFrames are immutable, once created, their data_stream cannot be modified instead
 ## Transformations creates new DataFrames from existing ones (can be categorized as coarse Grain Transformations)
 ## Actions like showing or saving output trigger actual computation and produce final results
 #### Multiple transformations can be called, the job is only created when an action is requested, a process called lazy evaluation
@@ -174,4 +174,4 @@ MapType                                   MAP                dict
 #### defining table partitions
 #### storing properties and information for objects including tables, views, functions
 ## Unity Catalog is the centralized metadata service provided for Databricks accounts and assigned to Databricks workspaces
-#### that enables fine-grained security and governance across all data assets
+#### that enables fine-grained security and governance across all data_stream assets

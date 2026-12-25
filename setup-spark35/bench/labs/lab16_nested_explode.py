@@ -1,4 +1,4 @@
-"""Core lab 16 — Nested data / explode (plan §7, M15).
+"""Core lab 16 — Nested data_stream / explode (plan §7, M15).
 
 `tags` is MAP<string,string>: explode yields (key, value) — one row per tag.
     baseline : explode every tag, then keep key = 'highway'   (amplify, then filter)

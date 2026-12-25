@@ -100,14 +100,14 @@ time.sleep(60 * 15)
 ### groupBy() introduces a shuffle, spark must redistribute rows so all records with the same id % 10 end up on the same partition
 ### result = grouped_data.agg(spark_sum("square"))
 ### the aggregation (sum("square")) happens after the shuffle i.e. in a separate reduce stage
-### this is a wide transformation (requires data movement)
+### this is a wide transformation (requires data_stream movement)
 
 ## step3 result materialization (optional)
 ### when calling cache() followed by show(), Spark might split the DAG slightly further depending on caching and lineage persistence
 #### cache registers a storage dependency but doesnt trigger execution yet
 #### show() triggers the job, causing two possible jobs :
 ##### Job1 : compute and cache the result
-##### Job2 : display cached data
+##### Job2 : display cached data_stream
 
 ## in practice from the webui
 ### Job 0 has 2 stages

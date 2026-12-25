@@ -10,7 +10,7 @@ __pycache__/
 .ipynb_checkpoints/
 
 # Virtual environments
-venv/
+venv_pyspark_3.5/
 .venv/
 env/
 
@@ -51,7 +51,7 @@ _delta_log/
 # =============================================================================
 # Data (datasets and generated outputs: keep out of git)
 # =============================================================================
-data/
+
 data_flights/
 write_data/
 output_partition/

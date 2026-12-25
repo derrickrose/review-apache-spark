@@ -12,7 +12,7 @@ def get_value(path):
 ## spark does not see df aliasing inside a join
 ## spark remove aliasing after projection, filtering ....
 ## what is column pruning ??
-## better select than drop if data still on physical storage
+## better select than drop if data_stream still on physical storage
 ## TODO demo with subtract and intersect
 
 spark = SparkSession.builder.appName("relation").getOrCreate()

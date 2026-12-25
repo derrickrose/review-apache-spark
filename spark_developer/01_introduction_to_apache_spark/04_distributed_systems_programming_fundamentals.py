@@ -4,14 +4,14 @@
 #### Independence: each node works independently and manages its won resources (CPU, memory, disk)
 #### Scalability: adding more nodes can improve performance without resource contention
 #### Fault tolerance: Failures are isolated to individual nodes, minimizing system-wide impacts
-#### Resource partitioning: data and workloads are partitioned across nodes to eliminate contention
+#### Resource partitioning: data_stream and workloads are partitioned across nodes to eliminate contention
 
 # spark resilience
 ## resilience means fault tolerance, ability to recover automatically from failures
-#### without losing computation or data (node crashes, network issues, or lost data partitions)
-## this property comes from spark's fundamental data structure called the RDD Resilient Distributed Dataset
+#### without losing computation or data_stream (node crashes, network issues, or lost data_stream partitions)
+## this property comes from spark's fundamental data_stream structure called the RDD Resilient Distributed Dataset
 ## how does spark achieve resilience
-#### spark doesnt rely on data replication (like Hadoop)
+#### spark doesnt rely on data_stream replication (like Hadoop)
 #### instead, it uses lineage and lazy evaluation
 ###### lazy evaluation : spark doesnt execute transformations immediately, it waits until an action is called
 ######## this allows it to optimize the entire DAG before running, and track dependencies efficiently for fault recovery.
@@ -30,7 +30,7 @@
 #### if a node fails, spark recomputes lost partitions on surviving nodes
 
 # Partitioning
-# How spark distributes data across the cluster
+# How spark distributes data_stream across the cluster
 ## Data distribution :
 #### Data divided into manually exclusive in-memory partitions
 #### Default partitioning bases upon input, can be manipulated
@@ -41,8 +41,8 @@
 #### One partition = one task in Spark
 #### Impacts performance and shuffle operations
 ## These partitions are not to be confused with table, disk, or Hive partitioning.
-## In spark, data is broken into chunks called partitions, which are processed independently.
-## Default partitioning is often determined by data size or the number of available cores.
+## In spark, data_stream is broken into chunks called partitions, which are processed independently.
+## Default partitioning is often determined by data_stream size or the number of available cores.
 ## Each partition is processed by a single task within a spark job, enabling parallel processing by running multiple tasks
 #### withing a spark job, enabling parallel processing by running multiple tasks simultaneously across executors.
 ## Understanding partitioning is crucial for performance optimization, especially during shuffling.
@@ -52,17 +52,17 @@
 # The shuffle operation
 # Data movement in distributed processing
 ## What is shuffling ?
-#### redistribution of data across partitions
-#### required for operations like groupBy, join and sorting (data needs to be aggregated across partitions)
+#### redistribution of data_stream across partitions
+#### required for operations like groupBy, join and sorting (data_stream needs to be aggregated across partitions)
 #### most expensive operation in spark
 ## when it occurs ?
 #### wide transformations
 #### key-based transformations
-#### data repartitioning
-## It occurs basically during operation that needs data reorganization
+#### data_stream repartitioning
+## It occurs basically during operation that needs data_stream reorganization
 ## Minimizing shuffling is critical for performance and optimization techniques include:
 #### avoid unnecessary partitioning
-#### using co-located data
+#### using co-located data_stream
 #### applying effective partitioning strategies
 """ "
 +---------+   +------------+    +------------+
@@ -76,10 +76,10 @@
 """
 
 # Map Reduce in Action
-## The map stage is the initial transformation where data is filtered, mapped, or otherwise prepared.
-## Operations like select() and filter() are narrow transformations (data remains on the same node)
-## The shuffle stage restructures data across partitions to meet aggregation or join in requirements
-## The resource stage involves aggregation or final transformation of the shuffled data,
+## The map stage is the initial transformation where data_stream is filtered, mapped, or otherwise prepared.
+## Operations like select() and filter() are narrow transformations (data_stream remains on the same node)
+## The shuffle stage restructures data_stream across partitions to meet aggregation or join in requirements
+## The resource stage involves aggregation or final transformation of the shuffled data_stream,
 #### with result often writen to storage or returned to the driver
 ## Understanding how spark execute Map, Shuffle and Reduce stages is key to optimization and
 #### properly tuning each stage can drastically improve performance

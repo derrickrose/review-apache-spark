@@ -1,6 +1,6 @@
 # Introduction to groupBy() operations
 
-## groupBy() operations in Spark partition data across nodes based on grouping columns
+## groupBy() operations in Spark partition data_stream across nodes based on grouping columns
 ## aggregations execute in parallel across partitions for optimal performance
 ## similar to SQL GROUPBY syntax but with more flexible options
 ## supports multiple columns for complex grouping patterns

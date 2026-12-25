@@ -323,14 +323,14 @@ INSERT INTO orders VALUES (1, 100, 99.99, '2024-01-01');
 
 ```bash
 # Database files - HANDS OFF!
-$ ls /var/lib/postgresql/data/base/16384/
+$ ls /var/lib/postgresql/data_stream/base/16384/
 24576  24576.1  24577  24578  ...
 
 # DON'T DO THIS! Will corrupt database
-$ rm /var/lib/postgresql/data/base/16384/24576
+$ rm /var/lib/postgresql/data_stream/base/16384/24576
 
 # Can't read them either
-$ cat /var/lib/postgresql/data/base/16384/24576
+$ cat /var/lib/postgresql/data_stream/base/16384/24576
 # Binary gibberish - proprietary format
 
 # Only Postgres can understand these files
@@ -523,11 +523,11 @@ s3://bucket/warehouse/db/orders/
 ### The Magic: Metadata Tracks Everything
 
 ```python
-# Write 1: Initial data
+# Write 1: Initial data_stream
 df1.write.format("iceberg").save("orders")
 # Creates: v1.metadata.json, snapshot-1
 
-# Write 2: Append more data  
+# Write 2: Append more data_stream  
 df2.write.format("iceberg").mode("append").save("orders")
 # Creates: v2.metadata.json, snapshot-2
 # Old files still exist! New metadata points to ALL files
@@ -537,7 +537,7 @@ spark.sql("DELETE FROM orders WHERE amount < 10")
 # Creates: v3.metadata.json, snapshot-3
 # Marks some files as deleted (doesn't actually delete them yet)
 
-# Time travel: Read data as it was at snapshot-1
+# Time travel: Read data_stream as it was at snapshot-1
 spark.read \
     .format("iceberg") \
     .option("snapshot-id", 1) \
@@ -595,10 +595,10 @@ df2.write.format("iceberg").mode("append").save("orders")
 #### 2. Time Travel
 
 ```python
-# Query current data
+# Query current data_stream
 current = spark.read.format("iceberg").load("orders")
 
-# Query data as it was yesterday
+# Query data_stream as it was yesterday
 yesterday = spark.read \
     .format("iceberg") \
     .option("as-of-timestamp", "2024-01-14 00:00:00") \
@@ -642,7 +642,7 @@ spark.sql("""
     DROP COLUMN obsolete_field
 """)
 
-# No need to rewrite data files!
+# No need to rewrite data_stream files!
 # Metadata tracks schema evolution
 ```
 
@@ -668,9 +668,9 @@ df.write \
     .save("catalog.db.orders")
 
 # Directory structure:
-# /orders/data/
-#   00000-data-file.parquet
-#   00001-data-file.parquet
+# /orders/data_stream/
+#   00000-data_stream-file.parquet
+#   00001-data_stream-file.parquet
 # Metadata knows which files have which dates!
 
 # Can change partitioning later without rewriting!
@@ -679,7 +679,7 @@ spark.sql("""
     SET PARTITION SPEC (months(order_date))
 """)
 # Future writes use new partitioning
-# Old data stays as-is
+# Old data_stream stays as-is
 ```
 
 ---
@@ -708,7 +708,7 @@ spark.sql("""
     )
 """)
 # Removes metadata for old snapshots
-# Can then delete orphan data files
+# Can then delete orphan data_stream files
 ```
 
 ---
@@ -809,7 +809,7 @@ df.write \
 # 1. Writes files directly to S3
 # 2. Updates Hive Metastore
 # ⚠️ If step 2 fails, orphan files left on S3!
-# ❌ No atomicity between data and metadata
+# ❌ No atomicity between data_stream and metadata
 ```
 
 ---
@@ -824,11 +824,11 @@ df.write \
     .save("catalog.db.table")
 
 # What happens:
-# 1. Writes data files to S3
-# 2. Writes manifest files (references to data files)
+# 1. Writes data_stream files to S3
+# 2. Writes manifest files (references to data_stream files)
 # 3. Writes new metadata.json (atomic commit)
 # ✅ If step 3 fails, old metadata still points to old snapshot
-# ✅ New data files are orphans (can be cleaned up)
+# ✅ New data_stream files are orphans (can be cleaned up)
 # ✅ Table remains in consistent state!
 ```
 
@@ -879,8 +879,8 @@ result = df.join(customers, "customer_id")
 
 # What happens:
 # 1. Read metadata.json (current snapshot)
-# 2. Read manifest list (which data files to read)
-# 3. Read only necessary data files (partition pruning)
+# 2. Read manifest list (which data_stream files to read)
+# 3. Read only necessary data_stream files (partition pruning)
 # 4. Scan Parquet files
 # ✅ Metadata ensures only valid files are read
 # ✅ Can filter files more efficiently (column statistics)

@@ -485,7 +485,7 @@ spark = SparkSession.builder \
 # 1. Increase parallelism
 spark.conf.set("spark.sql.shuffle.partitions", 200)  # Default
 
-# 2. Check for data skew
+# 2. Check for data_stream skew
 df.groupBy("join_key").count().orderBy(desc("count")).show()
 
 # 3. Use salting for skewed keys
@@ -552,10 +552,10 @@ Spark doesn't automatically collect detailed statistics for every DataFrame or t
 
 ```python
 # Reading from files - NO automatic statistics
-df = spark.read.parquet("data.parquet")  # Spark doesn't know size yet
+df = spark.read.parquet("data_stream.parquet")  # Spark doesn't know size yet
 
 # Reading from CSV - NO automatic statistics  
-df = spark.read.csv("data.csv")  # Spark doesn't scan entire file
+df = spark.read.csv("data_stream.csv")  # Spark doesn't scan entire file
 
 # Creating DataFrame from code - NO statistics
 df = spark.range(1000000)  # Spark hasn't evaluated it yet
@@ -568,8 +568,8 @@ df = spark.range(1000000)  # Spark hasn't evaluated it yet
 #### 2. Statistics Are Only Collected for Managed Tables
 
 ```python
-# Unmanaged table (external data) - NO auto statistics
-spark.read.parquet("/path/to/data").createOrReplaceTempView("my_view")
+# Unmanaged table (external data_stream) - NO auto statistics
+spark.read.parquet("/path/to/data_stream").createOrReplaceTempView("my_view")
 
 # Managed table - CAN have statistics (but must run ANALYZE)
 df.write.saveAsTable("managed_table")
@@ -598,11 +598,11 @@ Different sources provide different levels of metadata:
 
 ```python
 # Parquet may have row count in footer
-df = spark.read.parquet("data.parquet")
+df = spark.read.parquet("data_stream.parquet")
 # But Spark might not read it until needed
 
 # CSV has no metadata at all
-df = spark.read.csv("data.csv")
+df = spark.read.csv("data_stream.csv")
 # Spark has NO idea how many rows without scanning
 ```
 
@@ -708,7 +708,7 @@ df = spark.read.jdbc(url, "table_name", properties)
 #### 4. Parquet Files with Footer Metadata
 ```python
 # Parquet stores row counts in file footer
-df = spark.read.parquet("data.parquet")
+df = spark.read.parquet("data_stream.parquet")
 # Spark CAN read this metadata (but might not use it immediately)
 ```
 
@@ -796,7 +796,7 @@ result = sales_df.join(broadcast(lookup_df), "country_code")
 
 #### 1. Analyze Frequently Queried Tables
 ```python
-# Run after data loads or significant updates
+# Run after data_stream loads or significant updates
 spark.sql("ANALYZE TABLE sales_fact COMPUTE STATISTICS")
 spark.sql("ANALYZE TABLE customer_dim COMPUTE STATISTICS")
 ```

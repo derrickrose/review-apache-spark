@@ -11,7 +11,7 @@ df = pd.read_csv(file_path, header=0)
 
 # show top 3
 print(df.head(3))
-## note, this will show obfuscated data since the dataframe is so big
+## note, this will show obfuscated data_stream since the dataframe is so big
 """
         id  ... reviews_per_month
 0  2992450  ...              0.07
@@ -21,7 +21,7 @@ print(df.head(3))
 [3 rows x 79 columns]
 """
 
-## to show full data we can use to_string() method of the dataframe but watch out to not use large amount of data
+## to show full data_stream we can use to_string() method of the dataframe but watch out to not use large amount of data_stream
 print(df.head(3).to_string())
 print(
     "-------------------------------------------- showing serie listing_url top 3--------------------"
@@ -73,8 +73,8 @@ Index(['id', 'listing_url', 'scrape_id', 'last_scraped', 'source', 'name',
 """
 
 ## notion of Index in pandas DataFrame, it is present on Series and the DataFrame itself
-## Index is immutable collection of data in pandas so the method .union() add some more index will create new one
-## it is like the row labels (column name or also row identifiers) for your data
+## Index is immutable collection of data_stream in pandas so the method .union() add some more index will create new one
+## it is like the row labels (column name or also row identifiers) for your data_stream
 
 from pandas import Index
 
@@ -171,7 +171,7 @@ print(df["host_is_superhost"] != "t")  # boolean array
 ## python and => &
 ## python or => |
 ## python not => ~
-## let say we want to have data for host is superhost and bed at least 2 beds
+## let say we want to have data_stream for host is superhost and bed at least 2 beds
 print(
     "-------------------------------------------- showing serie with multiple condition --------------------"
 )

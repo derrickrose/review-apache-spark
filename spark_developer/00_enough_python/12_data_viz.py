@@ -5,7 +5,7 @@ print(df.head(3)["price"])
 
 ## databricks provides display() function
 ## display(df)
-## we can use plot icon and plot option to customize the visualization of out data in databricks
+## we can use plot icon and plot option to customize the visualization of out data_stream in databricks
 ## plot button on the bottom down of the table
 ## drag and drop
 ## plot type
@@ -16,20 +16,20 @@ print(df.head(3)["price"])
 ## apply viz
 
 # using pandas plotting
-## quick visualization of data on pandas built on top of Matplotlib
+## quick visualization of data_stream on pandas built on top of Matplotlib
 ## we can create a histogram using the hist() on a Series
 print("-------------------------------------------- histogram --------------------")
 import matplotlib.pyplot as plt
 
 # df["beds"].hist()
-## In a histogram, bins define how the data is grouped into intervals (or "bars").
-## Think of bins as the number of vertical bars (or the exact ranges) that divide your data values.
+## In a histogram, bins define how the data_stream is grouped into intervals (or "bars").
+## Think of bins as the number of vertical bars (or the exact ranges) that divide your data_stream values.
 # df["beds"].hist(bins=2)
 # plt.show()
 # plt.close()
 
 # boxplot()
-## numerical data
+## numerical data_stream
 # print(df.columns)
 # df.boxplot(column=["beds", "price"]) # Error since price is not numerical and the error name is KeyError ambigious
 # plt.show()
@@ -43,7 +43,7 @@ plt.show()
 plt.close()
 
 # seaborn
-# popular data viz library that works with pandas DataFrames
+# popular data_stream viz library that works with pandas DataFrames
 import seaborn as sns
 
 sns.scatterplot(data=df, x="beds", y="price")

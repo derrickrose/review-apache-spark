@@ -131,8 +131,8 @@ listings_df = (
     .option("delimiter", ",")
     .option("mode", "PERMISSIVE")
     .schema(schema)
-    .load("../data/")
-    # .load("../data/listings.csv.gz", header="true", inferSchema="true", escape='"')
+    .load("../data_stream/")
+    # .load("../data_stream/listings.csv.gz", header="true", inferSchema="true", escape='"')
 )
 from pyspark.sql.functions import col
 

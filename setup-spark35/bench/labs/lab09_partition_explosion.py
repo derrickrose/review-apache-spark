@@ -1,7 +1,7 @@
 """Core lab 09 — Partition explosion at write (plan §7, M05/M17).
 
 Files written = Σ over tasks of (distinct partition values in that task). With a high-cardinality
-partition column and data spread across all tasks, this is ~tasks × values.
+partition column and data_stream spread across all tasks, this is ~tasks × values.
     baseline   : partitionBy(pickup_hour) directly (336 hours × 32 tasks ≈ 10.7k files)
     clustered  : repartition("pickup_hour") first → each value in one task → 1 file per value
     lower_card : partitionBy(pickup_date) after repartition (14 values) — a design change
@@ -26,7 +26,7 @@ def _df(spark):
         .withColumn("pickup_date", F.to_date("tpep_pickup_datetime"))
         .where(F.col("pickup_date").between("2024-03-01", "2024-03-14"))
         .repartition(32)
-    )  # upstream shuffle: data spread over 32 tasks
+    )  # upstream shuffle: data_stream spread over 32 tasks
 
 
 def _path(variant):

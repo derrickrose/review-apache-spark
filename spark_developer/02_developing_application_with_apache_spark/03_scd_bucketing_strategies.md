@@ -113,7 +113,7 @@ orders_bucketed.join(customers_bucketed, "customer_id")  # Reads matching bucket
 **Bucketing Strategy:**
 ```python
 # ✅ BUCKET ONCE - NEVER RE-BUCKET
-# Perfect for 06_bucketing because data is immutable
+# Perfect for 06_bucketing because data_stream is immutable
 
 date_dimension.write \
     .bucketBy(50, "date_key") \
@@ -365,7 +365,7 @@ dimension.write \
 **Bucketing Strategy:**
 ```python
 # ✅ PARTITION BY TIME + BUCKET BY DIMENSION KEY
-# Perfect for high-velocity append-only data
+# Perfect for high-velocity append-only data_stream
 
 # Daily ETL:
 daily_orders.write \
@@ -522,7 +522,7 @@ updated_orders.write \
     .bucketBy(100, "order_id") \
     .mode("append") \
     .saveAsTable("fact_order_fulfillment")
-# New partition for each update (old partitions have stale data)
+# New partition for each update (old partitions have stale data_stream)
 ```
 
 **Better alternative - Convert to Type 2:**
@@ -1055,7 +1055,7 @@ streaming_df \
 
 **Wrong:**
 ```python
-# Initial data is bucketed
+# Initial data_stream is bucketed
 initial_data.write.bucketBy(100, "id").saveAsTable("my_table")
 
 # Later append WITHOUT 06_bucketing
@@ -1241,8 +1241,8 @@ hourly_customer_updates.write \
 # - customers: 10M customers (Type 1 SCD, updated weekly)
 
 # Query: Customer trading patterns (run 1000+ times/day)
-trades_df = spark.read.parquet("/data/trades")
-customers_df = spark.read.parquet("/data/customers")
+trades_df = spark.read.parquet("/data_stream/trades")
+customers_df = spark.read.parquet("/data_stream/customers")
 
 result = trades_df.join(customers_df, "customer_id")  
 # Execution time: 45 minutes
@@ -1297,7 +1297,7 @@ result = spark.table("trades_bucketed") \
 
 ```python
 # Need to know: "What was customer's address when they placed this order?"
-# Using Type 1 SCD (overwrites) → Lost historical data
+# Using Type 1 SCD (overwrites) → Lost historical data_stream
 # Can't answer historical questions accurately
 ```
 

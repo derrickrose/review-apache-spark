@@ -1,9 +1,9 @@
 # pandas
-## industry standard library for data science
+## industry standard library for data_stream science
 ## ease of use
-## allows to manipulate data
-## pandas provides classes that represent data table
-### those classes provide methods that allow to run data analysis
+## allows to manipulate data_stream
+## pandas provides classes that represent data_stream table
+### those classes provide methods that allow to run data_stream analysis
 ## can do anything that excel or sql do
 ## but also more powerful as automating announces to rerun everyday and alert a team on user activity drop down
 ## generate reports
@@ -11,8 +11,8 @@
 
 # DataFrame
 ## 2D table similar to sql table with row and column
-## composed by data attributes (content of the table) and column attributes (colum name)
-## to create a DataFrame, we need both the column attributes and data
+## composed by data_stream attributes (content of the table) and column attributes (colum name)
+## to create a DataFrame, we need both the column attributes and data_stream
 
 
 """ "
@@ -22,7 +22,7 @@ jane | 25  | manager
 mary | 35  | engineer
 """
 
-# creating a DataFrame (from data as nested list)
+# creating a DataFrame (from data_stream as nested list)
 data = [["john", 30, "rh"], ["jane", 25, "manager"], ["mary", 35, "engineer"]]
 import pandas as pd
 
@@ -77,7 +77,7 @@ print(name_series2)
 ## we can see here a dtype (short for datatype)
 
 # dtype
-## the type of values in that column, and based on the type of data inside of the series, we can determine type of actions
+## the type of values in that column, and based on the type of data_stream inside of the series, we can determine type of actions
 ## that we can operate on that column
 ## e.g. we can take the average of the column Age since its type integer
 ## dtype are specific for pandas

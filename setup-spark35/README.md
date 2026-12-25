@@ -19,11 +19,11 @@ Same labs and harness as [`../setup`](../setup) (Spark 4.1.1). Both stacks can r
 cd setup-spark35 && docker compose up -d --build
 
 # 1. Data (raw files are shared with ../setup; skip the download if already there)
-./data/download_tlc.sh ../setup/raw/tlc yellow 2024 2024
+./data_stream/download_tlc.sh ../setup/raw/tlc yellow 2024 2024
 docker run --rm --network setup-spark35_default -v "$PWD/../setup/raw:/raw" \
   -e AWS_ACCESS_KEY_ID=admin -e AWS_SECRET_ACCESS_KEY=password -e AWS_DEFAULT_REGION=us-east-1 \
   amazon/aws-cli --endpoint-url http://s3:8333 s3 sync /raw/tlc s3://lake/raw/tlc
-docker compose exec spark spark-submit /workspace/setup-spark35/data/prepare_tlc.py \
+docker compose exec spark spark-submit /workspace/setup-spark35/data_stream/prepare_tlc.py \
   --src s3a://lake/raw/tlc/yellow --dst s3a://lake/tlc/yellow
 
 # 2. One lab, one variant (1 warm-up + 3 measured runs)

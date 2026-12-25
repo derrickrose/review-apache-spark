@@ -1,6 +1,6 @@
 # timestamp from unix convert to normal timestamp spark ???
 # running total when we didnt perform any windowing not that useful
-# there comes the windowing, we define a window off the timestamp inside the data
+# there comes the windowing, we define a window off the timestamp inside the data_stream
 ## useful for aggregation and analysis over time intervals, e.g. count
 ## number of orders placed within a one minute interval window
 ## in memory sink then we query the memory, note it is in complete outputmode
@@ -15,11 +15,11 @@
 
 ## stream stream processing join
 
-## late arriving data
+## late arriving data_stream
 
 ## ce quon va faire c'est lire le stream et perform running total achat
 
-# data comming on the directories input_advanced_order and input_advanced_order_status
+# data_stream comming on the directories input_advanced_order and input_advanced_order_status
 
 
 from pyspark.sql import SparkSession

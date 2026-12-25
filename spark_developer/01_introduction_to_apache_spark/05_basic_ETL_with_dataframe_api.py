@@ -1,5 +1,5 @@
 # DataFrame transformation methods
-# Core methods for distributed data transformation
+# Core methods for distributed data_stream transformation
 # https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.html
 ## DataFrame operations are distributed automatically across all partitions, enabling parallel processing of large datasets
 ## All DataFrame transformations have equivalent SQL operations under the hood (e.g. select() maps to SELECT, filter() maps to WHERE
@@ -118,7 +118,7 @@ df1.join(df2, col("df1.id") == col("df2.id"))         # explicit reference
 # https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.Column.html
 """
 ## alias() ,            rename column, e.g.                       col("name").alias("customer_name")
-## cast() / astype()    change data type, e.g.                    col("age").cast(IntegerType())
+## cast() / astype()    change data_stream type, e.g.                    col("age").cast(IntegerType())
 ## isNull / isNotNull() checks for nulls                          col("name").isNotNull()
 ## contains()           string matching                           col("title").contains("Manager")
 ## asc() / desc()       sort direction (used with sort/orderBy)   df.sort(col("age").desc(), col(name).asc())
@@ -127,7 +127,7 @@ df1.join(df2, col("df1.id") == col("df2.id"))         # explicit reference
 
 # Built-in Functions
 ## Functions operate on columns in DataFrames
-## Functions can operate on scalar (strings, ints, etc) or complex data types (lists, structs, etc.)
+## Functions can operate on scalar (strings, ints, etc) or complex data_stream types (lists, structs, etc.)
 ## Function categories include Math, Datetime, Collection, BitWise, Aggregate, Window and more
 ## Can be used in both DataFrame operations and SQL queries using the equivalent SQL function names
 
@@ -163,9 +163,9 @@ coalesce(col1, col2)                            COALESCE                        
 ###### catalyst understands there is a python udf here but can't optimize inside it (black box)
 
 #### execution phase (runtime), when Spark executes the plan:
-###### data is from the JVM (Spark executors)
+###### data_stream is from the JVM (Spark executors)
 ###### for each partition :
-######## Spark serializes the data (column to -> Python objects) using Pickle
+######## Spark serializes the data_stream (column to -> Python objects) using Pickle
 ######## Sends that batch to the Python worker process
 ###### the python worker:
 ######## calls your function row by row (your make_greeting)
@@ -194,7 +194,7 @@ def make_greeting(name):
 # Improving UDF performance using vectorized operations (batches of row)
 ## Pandas UDFs allow you to write Python functions that operate on batches of rows instead of single rows,
 #### leveraging Apache Arrow for more efficient Python-JVM serialization
-###### Arrow provides zero-copy data sharing between JVM and Python memory (not the case for regular UDFs)
+###### Arrow provides zero-copy data_stream sharing between JVM and Python memory (not the case for regular UDFs)
 ###### Catalyst still sees a UDF node, but it's marked as a Pandas (vectorized) UDF so it can push down some optimizations (e.g. partitioning, projection)
 
 ## what happens under the hood:
@@ -208,12 +208,12 @@ def make_greeting(name):
 ###### when you call df.select(make_greeting(col("name")) spark doesnt execute python code yet
 ###### instead, adds UDF expression node to the Catalyst logical plan something like PandasUDF(make_greeting, [Column(name)], returnType= StringType)
 ###### catalyst understands there is a pandas udf here and can optimize surrounding operations (projection, filter pushdown)
-###### the plan notes that this function will use Arrow columnar data transfer
+###### the plan notes that this function will use Arrow columnar data_stream transfer
 
 #### execution phase (runtime), when Spark executes the plan:
-###### data is from the JVM (Spark executors)
+###### data_stream is from the JVM (Spark executors)
 ###### for each partition :
-######## Spark converts column data into Arrow columnar format (in-memory, contiguous buffers)
+######## Spark converts column data_stream into Arrow columnar format (in-memory, contiguous buffers)
 ######## Sends that Arrow batch to the Python worker process
 ###### the python worker:
 ######## uses Pyarrow to map the Arrow batch directly into a Pandas Series or DataFrame
@@ -234,13 +234,13 @@ Optimization	                        None (black box)	                        Pa
 Performance                             High overhead	                            10–100× faster
 
 summary when using regular udf
-1️⃣ JVM executor prepares row-based data (not Arrow)
+1️⃣ JVM executor prepares row-based data_stream (not Arrow)
 2️⃣ Sends Pickled rows to the Python worker
 3️⃣ Python worker unpickles rows into native Python objects
 4️⃣ Executes the UDF row by row
 5️⃣ Pickles the results back into bytes
 6️⃣ Sends the Pickled result batch back to the JVM
-7️⃣ JVM unpickles and converts data to Spark’s internal format
+7️⃣ JVM unpickles and converts data_stream to Spark’s internal format
 8️⃣ Spark merges the new column into the DataFrame
 
 summary flow when using pandas udf

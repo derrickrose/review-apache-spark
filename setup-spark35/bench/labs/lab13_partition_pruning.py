@@ -1,8 +1,8 @@
 """Core lab 13 — Partition pruning, pruning failure and DPP (plan §7, M16).
 
-The prepared TLC table is partitioned by pickup_date (data/prepare_tlc.py). All variants return the
+The prepared TLC table is partitioned by pickup_date (data_stream/prepare_tlc.py). All variants return the
 same rows; only how much is scanned changes. Check `PartitionFilters` in explain("formatted").
-    baseline : filter on an expression of the data column → no pruning (full scan)
+    baseline : filter on an expression of the data_stream column → no pruning (full scan)
     pruned   : filter on the partition column              → one partition read
     dpp      : join with a filtered date dimension         → dynamic partition pruning at runtime
 """
