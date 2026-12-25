@@ -15,6 +15,7 @@ venv_pyspark_3.5/
 env/
 data/
 data_stream/
+data_out/
 
 # =============================================================================
 # Scala / JVM (sbt, Maven, IntelliJ/Metals)
