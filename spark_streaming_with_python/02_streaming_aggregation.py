@@ -25,12 +25,16 @@ def streaming_count() -> None:
 
     line_count: DataFrame = lines.selectExpr("count(*) as line_count")
 
-    # aggregations with distinct are not supported
-    # otherwise Spark will need to keep track of EVERYTHING
+    # aggregations with distinct are not supported, whatever the output mode
+    # - a count only remembers ONE number between batches (old count + new rows)
+    # - a distinct would have to remember EVERY different value already seen
+    # alternative: approx_count_distinct
 
     (
         line_count.writeStream.format("console")
-        .outputMode("complete")  # append not supported on aggregations without watermark (update is)
+        .outputMode(
+            "complete"
+        )  # aggregation without watermark: complete and update work, append does not
         .start()
         .awaitTermination()
     )

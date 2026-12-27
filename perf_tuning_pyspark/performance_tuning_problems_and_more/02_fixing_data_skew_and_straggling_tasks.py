@@ -192,12 +192,11 @@ def naive_solution():
     return joined.count()
 
 
-
-
 def no_skew_solution(total_salt):
     # salting interval 0-99
     exploded_guitars = guitars.withColumn(
-        "salt", F.explode(F.array(*[F.lit(i) for i in range(total_salt)]))
+        "salt",
+        F.explode(F.array(*[F.lit(i) for i in range(total_salt)])),
         # when to use: small/medium total_salt, explicit and readable (literal array built on the driver)
         # alternative, same result: "salt", F.explode(F.sequence(F.lit(0), F.lit(total_salt - 1)))
         # when to use: large total_salt -> one short expression instead of a long list of literals
@@ -207,7 +206,8 @@ def no_skew_solution(total_salt):
     # big (skewed) side: deterministic salt from a hash of the unique registration,
     # stable across task retries / recomputation (unlike rand() or monotonically_increasing_id())
     salted_guitar_sales = guitar_sales.withColumn(
-        "salt", F.pmod(F.xxhash64("registration"), F.lit(total_salt)).cast("int")
+        "salt",
+        F.pmod(F.xxhash64("registration"), F.lit(total_salt)).cast("int"),
         # pro: fully deterministic (depends only on the row's value), good spread, no extra pass
         # con: needs a unique (or near-unique) column; identical rows get the same salt
         # when to use: DEFAULT - whenever a unique column exists (production, retries possible);
@@ -241,8 +241,8 @@ def no_skew_solution(total_salt):
 
 
 def naive_solution_with_repartitioning(partition):
-    guitars_df = guitars.repartition(partition,["make","model"])
-    sales_df = guitar_sales.repartition(partition,["make","model"])
+    guitars_df = guitars.repartition(partition, ["make", "model"])
+    sales_df = guitar_sales.repartition(partition, ["make", "model"])
     g = guitars_df.alias("g")
     s = sales_df.alias("s")
     joined = (
@@ -254,6 +254,7 @@ def naive_solution_with_repartitioning(partition):
 
     joined.explain()
     return joined.count()
+
 
 if __name__ == "__main__":
     # naive_solution()  # almost 2 minutes with 200_000 but 13 minutes with 2_000_000
@@ -282,6 +283,5 @@ if __name__ == "__main__":
     # no_skew_solution(500)
     # 2_000_000 and 750 salts 3.4 munutes
     # no_skew_solution(750)
-
 
     time.sleep(1000000)  # keep the Spark UI (http://localhost:4040) alive

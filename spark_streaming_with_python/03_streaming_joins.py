@@ -38,6 +38,8 @@ def join_stream_with_static() -> None:
         .option("host", "localhost")
         .option("port", 12345)
         .load()  # a DF with a single column "value" of type String
+        # the socket only gives text: from_json turns the JSON string into real columns
+        # (not needed when reading JSON files with format("json"), static or streaming)
         .select(from_json(col("value"), bands_schema).alias("band"))
         .selectExpr(
             "band.id as id",
@@ -47,14 +49,22 @@ def join_stream_with_static() -> None:
         )
     )
 
-    # join happens PER BATCH
+    # join happens PER BATCH: only the new stream rows are joined with the static DF
+    # stateless: Spark remembers nothing between batches
     streamed_bands_guitarists_df: DataFrame = streamed_bands_df.join(
         guitar_players, guitar_players["band"] == streamed_bands_df["id"], "inner"
     )
 
-    # restricted joins:
-    # - stream joining with static: RIGHT outer join/full outer join/right_semi not permitted
-    # - static joining with streaming: LEFT outer join/full/left_semi not permitted
+    # restricted joins: only the STREAM side can keep its unmatched rows
+    # why: "this static row has no match" is never final, the match may arrive in a later batch
+    #
+    # - stream.join(static)
+    #     permitted:     inner, left outer, left_semi, left_anti
+    #     not permitted: right outer, full outer
+    #
+    # - static.join(stream)
+    #     permitted:     inner, right outer
+    #     not permitted: left outer, full outer, left_semi, left_anti
 
     (
         streamed_bands_guitarists_df.writeStream.format("console")
@@ -100,9 +110,14 @@ def join_stream_with_stream() -> None:
         streamed_guitarists_df["band"] == streamed_bands_df["id"],
     )
 
-    # - inner joins are supported
-    # - left/right outer joins ARE supported, but MUST have watermarks
-    # - full outer joins ARE supported since Spark 3.1, but MUST have watermarks
+    # stateful: Spark remembers the rows of BOTH streams, because the match may arrive in a later batch
+    #
+    # - inner: supported, watermarks optional (but without watermarks + time condition, the state grows forever)
+    # - left outer / left_semi: supported, MUST have a watermark on the RIGHT + a time condition
+    # - right outer: supported, MUST have a watermark on the LEFT + a time condition
+    # - full outer: supported (since Spark 3.1), MUST have a watermark on one side + a time condition
+    #
+    # why: the watermark tells Spark when a match can no longer arrive, so it can output the row with nulls
 
     (
         streamed_join.writeStream.format("console")
@@ -113,5 +128,5 @@ def join_stream_with_stream() -> None:
 
 
 if __name__ == "__main__":
-    join_stream_with_stream()
-    # join_stream_with_static()
+    # join_stream_with_stream()
+    join_stream_with_static()

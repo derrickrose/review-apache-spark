@@ -110,27 +110,32 @@ controlling when Structured Streaming processes data
       ```
 - Fixed interval trigger
     - process data at specified time intervals (every 10 seconds for example)
+    - if a batch takes longer than the interval, the next one starts as soon as it completes
+    - if there is no new data, no micro-batch is started
     - useful for controlling resource usage
     ```python
         .trigger(Trigger.ProcessingTime("10 seconds"))
         .trigger(processingTime="10 seconds")
     ```
 
-- Once Trigger
-    - processes data only once and then stops
+- Once Trigger (deprecated, use available now instead)
+    - processes all available data in a single micro-batch and then stops
       ```python
           .trigger(Trigger.Once())
           .trigger(once=True)
       ```
-- Available now trigger (Spark 3.3+) (faster than once trigger)
-    - processes available data then stops
+- Available now trigger (Spark 3.3+) (scales better than once trigger)
+    - processes all data available at start, possibly in multiple micro-batches (respects `maxFilesPerTrigger` etc), then stops
     - wont wait for more new data to arrive afterwards
       ```python
           .trigger(Trigger.AvailableNow())
           .trigger(availableNow=True)
       ```
-- Continuous trigger (low latency mode)
-    - continuously processes data as new data arrives
+- Continuous trigger (experimental, low latency mode ~1 ms)
+    - continuously processes data as new data arrives, using long-running tasks
+    - the interval is the checkpoint interval, not a batch interval
+    - at-least-once guarantees (micro-batch can achieve exactly-once)
+    - only map-like operations (select, filter...), no aggregations
       ```python
          .trigger(Trigger.Continuous("1 second"))
          .trigger(continuous="1 second")

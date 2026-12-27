@@ -17,8 +17,8 @@ object IntegratingKafka {
   def readFromKafka() = {
     val kafkaDF: DataFrame = spark.readStream
       .format("kafka")
-      .option("kafka.bootstrap.servers", "localhost:9092")
-      .option("subscribe", "rockthejvm")
+      .option("kafka.bootstrap.servers", "localhost:9094") // default port: 9092
+      .option("subscribe", "cars")
       .load()
 
     kafkaDF
@@ -39,8 +39,8 @@ object IntegratingKafka {
 
     carsKafkaDF.writeStream
       .format("kafka")
-      .option("kafka.bootstrap.servers", "localhost:9092")
-      .option("topic", "rockthejvm")
+      .option("kafka.bootstrap.servers", "localhost:9094") // default port: 9092
+      .option("topic", "cars")
       .option("checkpointLocation", "checkpoints") // without checkpoints the writing to Kafka will fail
       .start()
       .awaitTermination()
@@ -62,8 +62,8 @@ object IntegratingKafka {
 
     carsJsonKafkaDF.writeStream
       .format("kafka")
-      .option("kafka.bootstrap.servers", "localhost:9092")
-      .option("topic", "rockthejvm")
+      .option("kafka.bootstrap.servers", "localhost:9094") // default port: 9092
+      .option("topic", "cars")
       .option("checkpointLocation", "checkpoints")
       .start()
       .awaitTermination()

@@ -67,7 +67,7 @@ object GithubEventsSimulator {
 
   def createKafkaProducer(): KafkaProducer[String, String] = {
     val props = new Properties()
-    props.put("bootstrap.servers", "localhost:9092")
+    props.put("bootstrap.servers", "localhost:9094") // default port: 9092
     props.put("key.serializer", classOf[StringSerializer].getName)
     props.put("value.serializer", classOf[StringSerializer].getName)
     new KafkaProducer[String, String](props)

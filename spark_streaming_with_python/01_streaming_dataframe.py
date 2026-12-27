@@ -62,7 +62,7 @@ def read_from_files() -> None:
         .option("header", "false")
         .option("dateFormat", "MMM d yyyy")
         .schema(stocks_schema)
-        .load(str(DATA / "stocks"))
+        .load(str(DATA / "input_stocks"))
     )
 
     (
@@ -81,15 +81,35 @@ def demo_triggers() -> None:
         .load()
     )
 
-    # write the lines DF at a certain trigger
+    # write the lines DF at a certain trigger (only one at a time)
+    # "exactly once" below = what Spark can guarantee with a checkpointLocation, a replayable source (files, Kafka)
+    # and an idempotent sink (files). NOT true for this socket -> console demo: after a crash, socket rows are lost
     (
         lines.writeStream.format("console")
         .outputMode("append")
         .trigger(
-            processingTime="2 seconds"  # every 2 seconds run the query
-            # availableNow=True  # processes all available data_stream (in multiple micro-batches), then terminates
-            # continuous="2 seconds"  # long-running tasks, checkpoint every 2 seconds, low latencies, at least once
-            # the Scala version uses Trigger.RealTime() (Spark 4.1+), which PySpark's trigger() does not expose (as of 4.1.1)
+            # 1) PROCESSING TIME
+            # "2 seconds" = how often a batch starts
+            # no new data: no batch (except an empty first batch with the socket)
+            # runs forever, exactly once
+            processingTime="2 seconds"
+            # 2) AVAILABLE NOW
+            # no duration: processes everything already there (possibly in several batches), then stops
+            # exactly once
+            # use it with files: the socket source does not support it (single batch, usually empty)
+            # availableNow=True
+            # 3) CONTINUOUS (experimental)
+            # "2 seconds" = how often Spark saves its progress (checkpoint), NOT how often it processes
+            # each row is processed as soon as it arrives (~1 ms)
+            # at least once: after a crash, rows since the last checkpoint are processed again
+            # simple operations only (select, filter...), no aggregations
+            # continuous="2 seconds"
+            # 4) REAL TIME (Spark 4.1+, not available in PySpark 4.1.1)
+            # "5 minutes" = how often Spark saves its progress (checkpoint), same idea as continuous
+            # each row is processed as soon as it arrives (a few ms)
+            # exactly once processing (the final output also depends on the sink)
+            # needs outputMode("update") and a source such as Kafka (not socket)
+            # realTime="5 minutes"
         )
         .start()
         .awaitTermination()
@@ -97,6 +117,6 @@ def demo_triggers() -> None:
 
 
 if __name__ == "__main__":
-    read_from_socket()
+    # read_from_socket()
     # demo_triggers()
-    # read_from_files()
+    read_from_files()

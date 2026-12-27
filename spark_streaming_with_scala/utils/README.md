@@ -20,9 +20,9 @@ This repository contains the code we wrote during  [Rock the JVM's Spark Streami
 ## Infrastructure
 
 The `docker-compose.yml` provides:
-- **PostgreSQL 16** on port 5432 (user: `docker`, password: `docker`, database: `rtjvm`)
+- **PostgreSQL 17** on port 5433 (default 5432, see `setup-kafka/docker-compose.yml`) (user: `docker`, password: `docker`, database: `rtjvm`)
 - **MongoDB 7** on port 27017 (database: `rtjvm`)
-- **Apache Kafka** on port 9092 (with Zookeeper on port 2181)
+- **Apache Kafka** on port 9094 (default 9092, see `setup-kafka/docker-compose.yml`), without Zookeeper (KRaft mode)
 
 ## For questions or suggestions
 

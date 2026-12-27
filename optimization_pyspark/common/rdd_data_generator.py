@@ -21,7 +21,9 @@ from pathlib import Path
 COURSE = Path(__file__).resolve().parents[1]  # optimization_pyspark/
 REPO = COURSE.parent
 DATA = REPO / "data_stream"
-GENERATED = COURSE / "generated_data"  # not in repo data_stream/: that folder is root-owned
+GENERATED = (
+    COURSE / "generated_data"
+)  # not in repo data_stream/: that folder is root-owned
 WORDS_FILE = DATA / "lipsum" / "words.txt"
 
 

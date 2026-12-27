@@ -1,0 +1,40 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: sparkstreaming-postgres
+    environment:
+      - "POSTGRES_USER=docker"
+      - "POSTGRES_PASSWORD=docker"
+    ports:
+      # default: "5432:5432" (host port 5432 is already used by the Airflow Postgres)
+      - "5433:5432"
+    volumes:
+      # creates the rtjvm database on the first start
+      - "./db.sql:/docker-entrypoint-initdb.d/db.sql:ro"
+
+  mongodb:
+    image: mongo:7
+    container_name: sparkstreaming-mongodb
+    ports:
+      - "27017:27017"
+    environment:
+      - "MONGO_INITDB_DATABASE=rtjvm"
+
+  kafka:
+    image: confluentinc/cp-kafka:7.9.0
+    container_name: sparkstreaming-kafka
+    ports:
+      # default: "9092:9092" (host port 9092 is also used by review-scala/flink_essential)
+      # same port inside and outside: Kafka sends its advertised address back to the clients
+      - "9094:9094"
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9094,CONTROLLER://kafka:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9094
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      CLUSTER_ID: "MkU3OEVBNTcwNTJENDM2Qk"

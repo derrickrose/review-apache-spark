@@ -22,7 +22,7 @@ class GithubEventsProcessor {
   def readFromKafka(backfill: Boolean = true): Dataset[GithubEvent] =
     spark.readStream
       .format("kafka")
-      .option("kafka.bootstrap.servers", "localhost:9092")
+      .option("kafka.bootstrap.servers", "localhost:9094") // default port: 9092
       .option("subscribe", "github-events")
       .option("startingOffsets", if (backfill) "earliest" else "latest")
       .load()

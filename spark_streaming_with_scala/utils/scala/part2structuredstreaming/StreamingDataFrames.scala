@@ -64,10 +64,16 @@ object StreamingDataFrames {
       .format("console")
       .outputMode("append")
       .trigger(
-        // Trigger.ProcessingTime(2.seconds) // every 2 seconds run the query
-        // Trigger.AvailableNow() // processes all available data (in multiple micro-batches), then terminates
-        // Trigger.Continuous(2.seconds) // splits the data in micro-batches of identical time (regardless of data), low latencies, at most once
-        Trigger.RealTime() // longer batches, similar latencies (p99 <100ms), exactly once semantics
+        // micro-batch every 2 seconds (if a batch overruns, the next starts right after it; no new data = no batch), exactly once
+        Trigger.ProcessingTime(2.seconds)
+        // processes all data available at start (possibly in multiple micro-batches), then terminates, exactly once
+        // the socket source does not support it: falls back to a single batch, which is usually empty
+        // Trigger.AvailableNow()
+        // experimental: long-running tasks, ~1 ms latency, at least once; 2 seconds = checkpoint interval, not a batch interval
+        // Trigger.Continuous(2.seconds)
+        // Spark 4.1+: long batches (default 5 minutes = checkpoint interval), records emitted as they arrive (ms latencies), exactly once processing
+        // needs outputMode("update") and a supported source such as Kafka: it fails with the socket source used here
+        // Trigger.RealTime()
       )
       .start()
       .awaitTermination()

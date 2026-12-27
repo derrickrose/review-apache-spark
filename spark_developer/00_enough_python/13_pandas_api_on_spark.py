@@ -105,7 +105,9 @@ pypandas_df = (
 )  ## pyspark.pandas modern, preferred and safer
 
 # converting from spark to pandas
-pandas_df = spark_df.toPandas()  ## mode data_stream to driver memory (only on small data_stream)
+pandas_df = (
+    spark_df.toPandas()
+)  ## mode data_stream to driver memory (only on small data_stream)
 
 # practical exercice
 ## let say we want to have the count of "property_type"

@@ -34,7 +34,8 @@ object GithubEventsIngestion extends GithubEventsProcessor {
       .writeStream
       .foreachBatch { (batch: Dataset[GithubEvent], _: Long) =>
         val driver = "org.postgresql.Driver"
-        val url = "jdbc:postgresql://localhost:5432/rtjvm"
+        // default port: 5432, 5433 = host port in setup-kafka/docker-compose.yml
+        val url = "jdbc:postgresql://localhost:5433/rtjvm"
         val user = "docker"
         val password = "docker"
 
